@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Bujuku ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="hearts-container"></div>
+<canvas id="confetti-canvas"></canvas>
+<div id="stars"></div>
+
+<!-- ══ MUSIC PLAYER ══ -->
+<div id="music-player">
+  <div class="vinyl" id="vinyl"></div>
+  <div class="music-info">
+    <span class="music-title">Our Love Song 🎵</span>
+    <span class="music-sub">Tap to play ▶</span>
+  </div>
+  <button id="music-toggle" onclick="toggleMusic()">▶</button>
+</div>
+<!-- Place your song in: assets/songs/full song.mp3 -->
+<audio id="bg-music" loop>
+  <source src="assets/songs/full song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ══ KISS BUTTON ══ -->
+<button id="kiss-btn" onclick="sendKiss()" title="Send a kiss 💋">💋</button>
+
+<!-- ══ LOVE DAYS COUNTER ══ -->
+<div id="love-counter">
+  <span class="counter-num" id="days-num">0</span>
+  <span class="counter-label">days of us ❤️</span>
+</div>
+
+<!-- ══ BUNNY MASCOT ══ -->
+<div id="bunny-wrap" onclick="bunnySpeak()">
+  <div id="bunny-speech">Happy Birthday Bujuku! 🐰💕</div>
+  <svg width="72" height="90" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="28" cy="28" rx="10" ry="22" fill="#f9d0dd" stroke="#e88aaa" stroke-width="1.5"/>
+    <ellipse cx="28" cy="28" rx="6" ry="16" fill="#ffafc8"/>
+    <ellipse cx="62" cy="28" rx="10" ry="22" fill="#f9d0dd" stroke="#e88aaa" stroke-width="1.5"/>
+    <ellipse cx="62" cy="28" rx="6" ry="16" fill="#ffafc8"/>
+    <ellipse cx="45" cy="56" rx="28" ry="26" fill="#fde8f0" stroke="#e88aaa" stroke-width="1.5"/>
+    <ellipse cx="29" cy="63" rx="8" ry="5" fill="#ffafc8" opacity=".55"/>
+    <ellipse cx="61" cy="63" rx="8" ry="5" fill="#ffafc8" opacity=".55"/>
+    <circle cx="36" cy="52" r="5" fill="#3a1a2e"/>
+    <circle cx="54" cy="52" r="5" fill="#3a1a2e"/>
+    <circle cx="38" cy="50" r="2" fill="white"/>
+    <circle cx="56" cy="50" r="2" fill="white"/>
+    <ellipse cx="45" cy="61" rx="4" ry="2.5" fill="#ff7aaa"/>
+    <path d="M38 67 Q45 74 52 67" stroke="#c0527a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="45" cy="90" rx="24" ry="18" fill="#fde8f0" stroke="#e88aaa" stroke-width="1.5"/>
+    <ellipse cx="21" cy="84" rx="7" ry="12" fill="#fde8f0" stroke="#e88aaa" stroke-width="1.2" transform="rotate(-20 21 84)"/>
+    <ellipse cx="69" cy="84" rx="7" ry="12" fill="#fde8f0" stroke="#e88aaa" stroke-width="1.2" transform="rotate(20 69 84)"/>
+    <rect x="28" y="88" width="34" height="16" rx="3" fill="white" stroke="#e88aaa" stroke-width="1.2"/>
+    <text x="45" y="98" text-anchor="middle" font-family="Dancing Script,cursive" font-size="6.5" fill="#d6336c" font-weight="700">Bujuku &amp; Vicky</text>
+    <text x="45" y="105" text-anchor="middle" font-family="serif" font-size="5" fill="#ff6b9d">♥</text>
+    <path d="M38 77 L44 80 L38 83 Z" fill="#ff6b9d"/>
+    <path d="M52 77 L46 80 L52 83 Z" fill="#ff6b9d"/>
+    <circle cx="45" cy="80" r="2.5" fill="#d6336c"/>
+    <text x="72" y="44" font-size="10" fill="#ff6b9d" opacity=".8">♥</text>
+    <text x="8" y="50" font-size="8" fill="#ffafc8" opacity=".7">♥</text>
+  </svg>
+</div>
+
+<!-- ══ MOOD PICKER BUTTON ══ -->
+<button id="mood-float-btn" onclick="openMood()" title="How are you feeling? 🌸">🌸</button>
+
+<!-- ══ WISH JAR BUTTON ══ -->
+<button id="wish-jar-btn" onclick="openWishJar()" title="Birthday wishes 🫙">🫙</button>
+
+<!-- ══ SHAKE TOAST ══ -->
+<div id="shake-toast">✨ Sending you all the love! 💕</div>
+
+<!-- ════════ MAIN CONTAINER ════════ -->
+<div class="container">
+
+  <!-- PAGE 1: PASSCODE -->
+  <div id="page1" class="page">
+    <div class="first-screen">
+
+      <div class="welcome-title">
+        <span>🎂</span> <span>Happy</span> <span>Birthday!</span>
+      </div>
+
+      <div class="photo-wrap">
+        <!-- Place ribbon image in: assets/images/ribbone.png -->
+        <img class="ribbon-img" src="assets/images/ribbone.png"
+             onerror="this.src='https://placehold.co/90x90/ff6b9d/white?text=🎀'">
+        <div class="polaroid">
+          <!-- Place your photo in: assets/images/cover-photo.jpeg -->
+          <img src="assets/images/front.jpeg"
+               onerror="this.src='https://placehold.co/200x256/ffb3c6/d6336c?text=📸+Your+Photo'">
+          <div class="polaroid-text">Bujuku ❤️</div>
+        </div>
+      </div>
+
+      <p class="hint-text">Enter the secret code 🔐</p>
+
+      <div class="right">
+        <div class="passcode">
+          <div class="box" id="b1"></div>
+          <div class="box" id="b2"></div>
+          <div class="box" id="b3"></div>
+          <div class="box" id="b4"></div>
+        </div>
+        <div class="keypad">
+          <button class="key" onclick="addNum('1')">1</button>
+          <button class="key" onclick="addNum('2')">2</button>
+          <button class="key" onclick="addNum('3')">3</button>
+          <button class="key" onclick="addNum('4')">4</button>
+          <button class="key" onclick="addNum('5')">5</button>
+          <button class="key" onclick="addNum('6')">6</button>
+          <button class="key" onclick="addNum('7')">7</button>
+          <button class="key" onclick="addNum('8')">8</button>
+          <button class="key" onclick="addNum('9')">9</button>
+          <button class="key" onclick="backspaceKey()">⌫</button>
+          <button class="key" onclick="addNum('0')">0</button>
+          <button class="key" onclick="checkCode()">❤️</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE 2: SLIDESHOW -->
+  <div id="page2" class="page hidden">
+    <p class="big-title">🎉Happy Birthday Bujuku!🎉</p>
+    <p class="subtitle">paravalaye kandupudichuta😍</p>
+
+    <div class="slideshow-wrap">
+      <div class="slides" id="slides">
+        <div class="slide active">
+          <!-- Place slideshow image in: assets/images/slide1.jpeg -->
+          <img src="assets/images/first txt.jpeg"
+               onerror="this.src='https://placehold.co/440x330/ffb3c6/d6336c?text=📸+Our+Best+Memory'">
+          <div class="slide-caption">Namaloda 1st chat 2023💕</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="openLetter()">letter ah open panuga madem💌</button>
+  </div>
+
+</div>
+
+<!-- LETTER OVERLAY -->
+<div id="letter-overlay">
+  <div class="letter-card">
+    <h1>Dear Bujuku ❤️</h1>
+    <p>
+      Happy Birthday, my love! 🎂<br><br>
+      Ella Daysuhm namalala pesika mudiyathu tha but nama pesuna nall ellamey happyah sarcasmah 
+      chinna chinna blushed moments & Neraya cute moments oda pesirkomnu namburen
+      ithalam intha letterla sollalamanu kuda enaku therla😅.nama pesikumbothu erukra vibe
+      en frds ta kuda kadachathuila maybe athanalaye una enaku pudichurkalam as a future partnerah💯👽.
+      ithu unoda 20th birthday TEEN to ADULT ah promote agitinga🥳💐🍼. Alredy matured ponnutha nee erunthalum 
+      enum matured ah eru life desitons ah serious ah yosichu diside pannu.
+      Apdiye namba matterahyum nalla yosichu oru nalla mudiva sollu🙉🫠
+      Anyways happy ah eru entha distraction ahyum paathu bayabadamata erunthalum bayapadama face panu.
+      Ithu enoda 3rd Birthday wish as a frd ah.Ne chance kudutha Futurela HUSBANDah wish pannavum ready
+      SOOOOOOOOOOOOOOOOOOOO HAPPY BIRTHDAY MY BUDDY BETTER HALF LOVE YOU LOTS.
+    </p>
+
+    <!-- Memory Timeline -->
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">MAY 15, 2023🌟</div>
+        <div class="t-text">The day everything changed — us💕</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">OUR FIRST CALL📞</div>
+        <div class="t-text">ipdi oru bond kedaikapoguthunu theriyama pesuna call</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">TODAY 🎂</div>
+        <div class="t-text">Celebrating the most amazing person — NEETHAdi vera yaru😂!</div>
+      </div>
+    </div>
+
+    <p>
+      Here's to you — the person who has my whole heart.
+      May this year be full of joy, laughter, and everything
+      you deserve. I love you endlessly.English la sonna cringe ah feel agathunu nanaikuren😅🥰<br><br>
+      Forever yours,<br>
+      <strong>Cringe Viki or Future Husband</strong>
+    </p>
+    <p class="scroll-hint">↓ Scroll for surprises ↓</p>
+  </div>
+
+  <div id="gifts-section">
+    <div class="gift-box" onclick="touchGift(1)" style="background:linear-gradient(135deg,rgba(255,107,157,.7),rgba(214,51,108,.5));">
+      <span class="gift-ribbon">🎀</span>
+      <span class="gift-emoji">🎁</span>
+      <span class="gift-label">Gift 1</span>
+    </div>
+    <div class="gift-box" onclick="touchGift(2)" style="background:linear-gradient(135deg,rgba(255,173,197,.7),rgba(255,107,157,.5));">
+      <span class="gift-ribbon">🎀</span>
+      <span class="gift-emoji">🎀</span>
+      <span class="gift-label">Gift 2</span>
+    </div>
+    <div class="gift-box" onclick="touchGift(3)" style="background:linear-gradient(135deg,rgba(139,26,74,.6),rgba(214,51,108,.5));">
+      <span class="gift-ribbon">🎀</span>
+      <span class="gift-emoji">💝</span>
+      <span class="gift-label">Gift 3</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTION OVERLAY -->
+<div id="question-overlay">
+  <div class="question-card" id="question-card">
+    <h2>Future la nama<br>marriage panikalama<br>Bujuku? 💍</h2>
+    <button class="q-btn q-btn-yes" onclick="sayYes()">
+      Seri da eruma pannikuren💍❤️
+    </button>
+    <button id="no-btn" onclick="runAway()">Mudiyathu da mairey 😤</button>
+  </div>
+</div>
+
+<!-- GIFT REVEAL OVERLAY -->
+<div id="gift-reveal-overlay">
+  <div class="unwrap-wrap" id="unwrap-wrap">
+    <div class="unwrap-top" id="unwrap-top"></div>
+    <div class="unwrap-bottom" id="unwrap-bottom"></div>
+    <div class="unwrap-ribbon"></div>
+    <div class="unwrap-ribbon-h"></div>
+    <div class="unwrap-bow" id="unwrap-bow">🎀</div>
+    <div class="reveal-content" id="reveal-content"></div>
+  </div>
+</div>
+
+<!-- MOOD PICKER OVERLAY -->
+<div id="mood-overlay">
+  <div class="mood-card">
+    <h2>How are you feeling?</h2>
+    <p>Tell me your mood, Bujuku! 🌸</p>
+    <div class="mood-grid">
+      <button class="mood-btn" onclick="pickMood('happy','You are GLOWING today! Your smile is my favourite thing in the world 🌟💖')">
+        <span class="mood-emoji">😊</span>
+        <span class="mood-name">Happy</span>
+      </button>
+      <button class="mood-btn" onclick="pickMood('love','Aww, I feel so lucky to be loved by you too! You complete me 💍❤️')">
+        <span class="mood-emoji">🥰</span>
+        <span class="mood-name">In Love</span>
+      </button>
+      <button class="mood-btn" onclick="pickMood('excited','Yayyyy! Let\'s celebrate every second of today! 🎉🎊')">
+        <span class="mood-emoji">🤩</span>
+        <span class="mood-name">Excited</span>
+      </button>
+      <button class="mood-btn" onclick="pickMood('shy','You are so cute when you are shy! I love every side of you 🌸')">
+        <span class="mood-emoji">🫣</span>
+        <span class="mood-name">Shy</span>
+      </button>
+      <button class="mood-btn" onclick="pickMood('surprise','Hehe did I surprise you?! You deserve ALL the surprises! 🎁')">
+        <span class="mood-emoji">😲</span>
+        <span class="mood-name">Surprised</span>
+      </button>
+      <button class="mood-btn" onclick="pickMood('crying','Happy tears only! You deserve every beautiful thing 🥹💕')">
+        <span class="mood-emoji">🥹</span>
+        <span class="mood-name">Emotional</span>
+      </button>
+    </div>
+    <div class="mood-response" id="mood-response"></div>
+    <button class="mood-close" onclick="document.getElementById('mood-overlay').style.display='none'">Close 💖</button>
+  </div>
+</div>
+
+<!-- WISH JAR OVERLAY -->
+<div id="wish-jar-overlay">
+  <div class="wish-card">
+    <h2>Birthday Wish Jar 🫙</h2>
+    <p>jar ah tap panu for a birthday wish!</p>
+    <span class="wish-jar-visual" onclick="nextWish()">🫙</span>
+    <div class="wish-text" id="wish-text">Tap the jar to open! ✨</div>
+    <div class="wish-actions">
+      <button class="wish-btn wish-btn-next" onclick="nextWish()">Next Wish 🌸</button>
+      <button class="wish-btn wish-btn-close" onclick="document.getElementById('wish-jar-overlay').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
